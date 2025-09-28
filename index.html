@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flappy Bird (MVP)</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Flappy Bird</h1>
+        <div class="difficulty-selector">
+          <label for="difficulty">Difficulty:</label>
+          <select id="difficulty" aria-label="Select game difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="game" aria-labelledby="game-title">
+        <h2 id="game-title" class="sr-only">Game Canvas</h2>
+        <div class="canvas-wrapper">
+          <canvas id="game-canvas" width="800" height="450" aria-label="Flappy Bird game area" role="img"></canvas>
+          <div id="overlay" class="overlay" aria-live="polite" aria-atomic="true" hidden>
+            <div class="overlay-card" role="dialog" aria-labelledby="overlay-title" aria-describedby="overlay-desc">
+              <h3 id="overlay-title">Game Over</h3>
+              <p id="overlay-desc">Press Space or click Restart</p>
+              <div id="score-input" class="score-input" hidden>
+                <label for="player-name">Enter your name:</label>
+                <input type="text" id="player-name" placeholder="Anonymous" maxlength="20">
+                <button id="save-score-btn" type="button">Save Score</button>
+              </div>
+              <button id="restart-btn" type="button" aria-label="Restart game">Restart</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="hud">
+        <div id="score" class="score" role="status" aria-live="polite" aria-atomic="true" aria-label="Score">0</div>
+        <button id="show-leaderboard-btn" type="button" aria-label="Show leaderboard">🏆</button>
+      </aside>
+
+      <div id="leaderboard-modal" class="leaderboard-modal" hidden>
+        <div class="leaderboard-content">
+          <div class="leaderboard-header">
+            <h3>🏆 Leaderboard</h3>
+            <button id="close-leaderboard-btn" type="button" aria-label="Close leaderboard">×</button>
+          </div>
+          <div class="leaderboard-tabs">
+            <button class="tab-btn active" data-tab="all">All</button>
+            <button class="tab-btn" data-tab="easy">Easy</button>
+            <button class="tab-btn" data-tab="medium">Medium</button>
+            <button class="tab-btn" data-tab="hard">Hard</button>
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+          <div class="leaderboard-actions">
+            <button id="clear-leaderboard-btn" type="button">Clear All Scores</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+  </html>
+
+
